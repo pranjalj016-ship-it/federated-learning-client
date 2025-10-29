@@ -1,0 +1,27 @@
+This stores the Tokenizer object used to convert text questions into numeric sequences (used as model input).
+
+Also binary (non-human readable).
+It contains the vocabulary dictionary that maps words to numbers. Example:
+
+{
+  "word_index": {
+    "how": 1,
+    "are": 2,
+    "you": 3,
+    "doing": 4,
+    ...
+  }
+}
+
+**How it’s created:**
+
+In client.py:
+
+tokenizer = Tokenizer(num_words=VOCAB_SIZE, oov_token="<OOV>")
+tokenizer.fit_on_texts(X)
+with open("client_client2_tokenizer.pkl", "wb") as f:
+    pickle.dump(tokenizer, f)
+
+
+✅ No need to modify it.
+🏗️ It’s created automatically when you train client.py.

@@ -1,0 +1,67 @@
+***The CSV file is the training dataset for each client.
+It contains pairs of questions and answers (like a mini conversation dataset).
+When your client trains, it learns to predict the correct answer for each question.***
+
+**CSV Format**
+
+It must have exactly two columns — named:
+
+question	answer
+
+question: What a user might say to the chatbot
+
+answer: What the chatbot should reply
+
+-> Make sure the column names are lowercase and exactly question and answer — because your code uses:
+
+X = data['question'].values
+y = data['answer'].values
+
+**File Format**
+
+Name: client2_data.csv
+
+Format: Comma-separated values
+
+Encoding: UTF-8
+
+No extra spaces before commas
+
+**How It’s Used**
+
+When you run:
+
+python simulate/client.py --client_id client2 --csv_file client2_data.csv --epochs 5
+
+**The script loads your CSV file**
+ Tokenizes all question texts
+ Encodes all answer texts
+ Trains your LSTM model to predict the right answer given a question
+
+**Example csv File data:**
+
+question,answer
+why haven't you tried to come see me then?,i've been really busy.
+i haven't heard anything about it.,can you make it?
+all you have to do is vote and put a stamp on it.,how easy is that?
+are you reading this paper?,"oh, no. help yourself."
+the sky is gray.,is it raining right now?
+are you sure?,"we will be house rich, but cash poor."
+i had to. i was missing you a lot.,i was missing you too.
+that must be nice.,teaching is the best part of my whole day.
+they bark at everything.,they never shut up.
+where do you want to go?,we can go to the river.
+have you decided whether or not you would like to go?,"no, thanks. maybe another time."
+it wouldn't be good if it got cold this weekend.,"i want this trip to be perfect, i hope it stays warm."
+a luxury car.,luxury plus speed.
+"how about ""let it be?""","oh, yes! ""let it be, let it beÂ…"""
+"oh, yes, i really like it.",why do you like it?
+and it's not too small.,it has great weather all year long.
+i believe so.,good. i hope it doesn't cool off this weekend.
+can't he just go online?,the rest of the time he's raising money for his reelection.
+the rest of the time he's raising money for his reelection.,"well, he'll never get reelected once this news gets out."
+it's the best job i've ever had.,what makes it so good?
+tomorrow i'm going to buy an electric sharpener.,get one with the rubber suction cups on the bottom.
+"well, it's your life.",you eat too much chocolate.
+doesn't crime cost more than police?,"yes, it does."
+that means we have to leave the house at 9:15.,"well, it's an hour to get there, if there are no traffic problems."

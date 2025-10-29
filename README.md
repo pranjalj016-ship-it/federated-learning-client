@@ -1,0 +1,120 @@
+**Federated Learning Client – Chatbot Training Module**
+
+This repository contains the client-side implementation of a Federated Learning-based Chatbot System.
+Each client trains a local LSTM model using private data and then securely uploads model weights to the central server for aggregation — without sharing raw data.
+
+**Overview**
+
+In traditional machine learning, all training data is collected on a central server.
+However, this raises privacy concerns when data contains sensitive user information.
+
+To solve this, Federated Learning (FL) allows multiple clients to collaboratively train a global model while keeping their data local.
+Each client trains on its own dataset and shares only the model parameters (weights) with the central server.
+
+**Client Responsibilities**
+
+Each client performs the following tasks:
+
+Receive or create the base global model.
+
+Train the model on local (private) data.
+
+Save updated model weights and tokenizer locally.
+
+Upload these trained weights to the central server for global aggregation.
+
+**Project Structure**
+
+federated_client/
+│
+├── client.py                 # Trains the LSTM model on local dataset
+├── client_upload.py          # Uploads weights/tokenizer to the server
+├── requirements.txt          # Python dependencies
+│
+├── data/                     # Client dataset
+│   └── client2_data.csv
+│
+├── models/                   # Saved model files
+│   ├── client_client2_model.h5
+│   ├── client_client2_tokenizer.pkl
+│   └── client_client2_label_encoder.pkl
+│
+└── README.md                 # Project documentation
+
+**Tools and Technologies**
+
+Python 3.11
+
+TensorFlow / Keras – Deep learning library for LSTM model creation.
+
+Pandas & NumPy – Data handling and preprocessing.
+
+Scikit-learn – Label encoding and model evaluation utilities.
+
+Requests – For secure communication between client and PHP server.
+
+PHP & Ngrok – Used on the server side for uploading weights.
+
+**LSTM Model Architecture**
+
+Each client trains an LSTM (Long Short-Term Memory) network for text-based chatbot learning.
+Embedding (5000 → 50)
+LSTM (64 units)
+Dense (Softmax activation)
+Loss Function → Sparse Categorical Crossentropy
+Optimizer → Adam
+Evaluation Metric → Accuracy
+
+**How to Run**
+1..Setup Environment
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+2..Train the Local Model
+python client.py --client_id client2 --csv_file data/client2_data.csv --epochs 5 
+
+3..Upload Model to Server
+
+After training completes:
+
+python client_upload.py
+
+
+✅ This sends the model weights and tokenizer to the central PHP server (through ngrok).
+
+4..Output Example
+Training Summary:
+Epoch 1/5 - Loss: 7.1136, Accuracy: 0.0000
+Epoch 5/5 - Loss: 7.0472, Accuracy: 0.0016
+✅ Model weights saved: client_client2.weights.h5
+✅ Tokenizer saved: client_client2_tokenizer.pkl
+🎉 Client client2 training complete!
+
+**Privacy and Security**
+
+Client data never leaves the local environment.
+
+Only model updates (weights) are shared with the server.
+
+This approach ensures compliance with data privacy standards.
+
+**Contributors**
+
+Tanishka Gangurde
+
+Pranjal Jadhav
+
+Mrunmayee Jadhav
+
+Isha Biraris
+
+**References**
+
+TensorFlow Documentation
+
+Keras Sequential API
+
+Federated Learning Concepts – Google AI
+
+Scikit-learn LabelEncoder

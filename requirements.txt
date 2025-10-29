@@ -1,0 +1,38 @@
+# -----------------------------------------------
+# Federated Learning Chatbot - Client Side
+# Requirements File
+# -----------------------------------------------
+
+# Core numerical and data processing libraries
+numpy==1.26.4
+pandas==2.2.2
+
+# Machine Learning & Deep Learning
+tensorflow==2.15.0
+keras==2.15.0
+scikit-learn==1.4.2
+
+# Web framework for chatbot interface
+flask==3.0.3
+flask-cors==4.0.0
+
+# For HTTP requests and communication with the server
+requests==2.31.0
+
+# For saving and loading model/tokenizer objects
+pickle5==0.0.12
+
+# Optional: For data visualization and debugging
+matplotlib==3.8.3
+seaborn==0.13.2
+
+# -------------------------------------------------
+# Ngrok Integration for local-to-public tunneling
+# -------------------------------------------------
+pyngrok==7.1.6
+
+# How to install everything
+
+Run this once in your terminal (from your client project directory):
+
+pip install -r requirements.txt

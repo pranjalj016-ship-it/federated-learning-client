@@ -1,0 +1,22 @@
+This file is your trained model (architecture + learned weights) in a format Keras/TensorFlow can reuse.
+
+It’s not text; it’s a binary file containing the neural network:
+
+Embedding layer weights
+
+LSTM layer parameters
+
+Dense layer output weights
+
+It basically represents:
+“Your chatbot’s brain” — what it learned from client2_data.csv.
+
+How it’s created:
+
+In client.py:
+
+model.save(f"client_{client_id}_model.h5")
+
+
+✅ You don’t manually create or edit it.
+✅ It is generated after model training.

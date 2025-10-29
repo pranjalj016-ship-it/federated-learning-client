@@ -1,0 +1,25 @@
+This file stores a LabelEncoder object from sklearn.
+The LabelEncoder is used to convert the chatbot’s text answers (y) into numbers for training.
+Machine learning models can’t handle text directly, so this encoder maps each unique answer to a numeric ID.
+
+**It contains something like:**
+
+{
+  "hi": 0,
+  "hello": 1,
+  "how are you?": 2,
+  "i’m fine.": 3,
+  ...
+}
+
+**How it’s created:**
+
+Your client.py creates it automatically:
+
+label_encoder = LabelEncoder()
+y_enc = label_encoder.fit_transform(y)
+with open("client_client2_label_encoder.pkl", "wb") as f:
+    pickle.dump(label_encoder, f)
+
+✅ You don’t add anything manually.
+🏗️ It’s automatically generated after training.
